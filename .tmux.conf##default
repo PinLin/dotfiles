@@ -20,3 +20,6 @@ bind - split-window -v -c "#{pane_current_path}"
 set -ga terminal-overrides ",*256col*:Tc"
 
 bind r source-file ~/.tmux.conf \; display "Reloaded"
+
+# Claude Code 在 iTerm2 tmux integration 下才收得到 Shift+Tab
+set -s extended-keys on
