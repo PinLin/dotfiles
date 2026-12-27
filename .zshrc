@@ -50,3 +50,5 @@ unset key
 
 # Machine-specific config (NOT tracked - SDK paths, secrets, etc.)
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
+
+test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
