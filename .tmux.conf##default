@@ -16,7 +16,11 @@ set -g set-clipboard on
 bind | split-window -h -c "#{pane_current_path}"
 bind - split-window -v -c "#{pane_current_path}"
 
-# default-terminal 留預設: tmux >=3.2 → tmux-256color, 舊版 → screen
+# 預設值依發行版的編譯選項而異（Ubuntu 22.04 的 3.2a 是 screen），明確指定才有 256 色
+set -g default-terminal "tmux-256color"
+# ssh 不會傳 COLORTERM，沒有它 Claude Code 等程式會退回 16 色。
+# 不要加進 update-environment：外層沒有這個變數時，session 層會把它移除
+set-environment -g COLORTERM truecolor
 set -ga terminal-overrides ",*256col*:Tc"
 
 bind r source-file ~/.tmux.conf \; display "Reloaded"
